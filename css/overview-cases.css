@@ -93,7 +93,7 @@
   background: #0a0b10;
   box-shadow: 0 24px 64px rgba(0,0,0,.3);
 }
-.overview-case-video {
+.overview-case-gif {
   display: block;
   width: 100%;
   height: 100%;
@@ -143,3 +143,6 @@
     transition: none;
   }
 }
+
+/* Real GIFs load only when their case is in view. A static result is always available. */
+.overview-case-media { position:relative; }

@@ -8,6 +8,24 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>
+  (function () {
+    if (new URLSearchParams(window.location.search).get('paymentId')) {
+      document.documentElement.classList.add('payment-return-only');
+    } else {
+      window.location.replace('/contact');
+    }
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/contact"></noscript>
+<style>
+  body { visibility: hidden; }
+  html.payment-return-only body { visibility: visible; }
+  html.payment-return-only #payment,
+  html.payment-return-only #payment-step-1,
+  html.payment-return-only #payment-pg-window { display: none !important; }
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>결제 | AI-ing (에이아잉)</title>
 <meta name="description" content="계좌이체, 신용카드·카카오페이 간편결제, 네이버 스마트스토어 — 에이아잉 AX 컨설팅 및 1:1 교육 서비스 결제 안내.">
@@ -52,12 +70,16 @@
         <a href="services.html" class="hover-purple nav-link-tab" style="padding:9px 15px;color:#c5ccda;text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s;">서비스</a>
         <a href="cases.html" class="hover-purple nav-link-tab" style="padding:9px 15px;color:#c5ccda;text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s;">사례</a>
         <a href="about.html" class="hover-purple nav-link-tab" style="padding:9px 15px;color:#c5ccda;text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s;">대표</a>
-        <a href="payment.html" class="hover-purple nav-link-tab" style="padding:9px 15px;color:#c5ccda;text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s;">결제</a>
+
         <a href="contact.html" class="btn-gradient-hover nav-link-tab" style="margin-left:10px;padding:11px 20px;border-radius:4px;background:#8c82ff;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;box-shadow:0 0 16px rgba(140,130,255,0.4);transition:filter .2s,transform .2s;">무료 상담 신청</a>
       </div>
     </div>
   </nav>
 
+<div class="payment-return-notice" style="background:#07080d;color:#eef1f6;padding:140px 24px 90px;text-align:center;line-height:1.8;">
+  <p>결제 내역을 확인하고 있습니다.</p>
+  <p>확인에 문제가 있으면 중복 결제를 시도하지 말고 <a href="/contact" style="color:#b5adff;">문의해 주세요.</a></p>
+</div>
 <section id="payment" class="tab-content-section active" style="position:relative;overflow:hidden;background:#030408;padding:clamp(90px,10vw,140px) 0;border-top:1px solid rgba(255,255,255,0.07);scroll-margin-top:64px;">
     <div aria-hidden="true" style="position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:760px;height:760px;border-radius:50%;background:radial-gradient(circle, rgba(230,24,98,0.16) 0%, transparent 60%);filter:blur(120px);pointer-events:none;z-index:0;"></div>
     <div aria-hidden="true" style="position:absolute;bottom:-15%;right:-5%;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle, rgba(59,51,165,0.18) 0%, transparent 60%);filter:blur(120px);pointer-events:none;z-index:0;"></div>
@@ -146,7 +168,7 @@
           <a href="/business.html" class="hover-cyan" style="font-size:13px;color:#8b93a5;text-decoration:none;">사업자정보</a>
           <a href="/terms.html" class="hover-cyan" style="font-size:13px;color:#8b93a5;text-decoration:none;">이용약관</a>
           <a href="/refund.html" class="hover-cyan" style="font-size:13px;color:#8b93a5;text-decoration:none;">환불정책</a>
-          <a href="/payment.html" class="hover-cyan" style="font-size:13px;color:#8b93a5;text-decoration:none;">결제</a>
+
         </div>
       </div>
     </div>
