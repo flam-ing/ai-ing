@@ -105,10 +105,13 @@
     vertical-align: middle;
     background: #0a0b10;
   }
+  .case-agent-demo-shot img { max-height: 480px; object-fit: contain; }
   .case-agent-demo-shot video {
     max-height: min(72vh, 720px);
     object-fit: contain;
   }
+  .case-demo-link { display: inline-block; color: #bcb5ff; font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 4px; }
+  .case-demo-link:hover, .case-demo-link:focus-visible { color: #fff; text-decoration: underline; }
   .case-agent-demo-note {
     margin: 10px 0 0;
     font-size: 12.5px;
@@ -269,6 +272,21 @@
         </figure>
       </div>
 
+      <div class="case-agent-demo" data-reveal="up" data-delay="45" style="margin-top:18px;">
+        <div class="case-agent-demo-copy">
+          <div class="case-agent-demo-tags"><span>인터랙티브 교안</span><span>발표 자료</span></div>
+          <h3>스크롤하며 살펴보는 AI 웹서비스 교안</h3>
+          <p>웹서비스를 만드는 과정을 스크롤하며 살펴보고, 교안 속 발표 자료도 한 장씩 넘겨 볼 수 있습니다.</p>
+          <a class="case-demo-link" href="https://slides.ai-ing.org/webagent/" target="_blank" rel="noopener noreferrer">교안 살펴보기 ↗</a>
+        </div>
+        <figure class="case-agent-demo-shot">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/cases/motion/webagent-poster.webp">
+            <img src="img/cases/motion/webagent.gif" alt="AI 웹서비스 교안을 스크롤하고 발표 슬라이드를 넘기는 모습" width="800" height="468" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
+
       <div class="case-agent-demo" data-reveal="up" data-delay="50" style="margin-top:18px;">
         <div class="case-agent-demo-copy">
           <div class="case-agent-demo-tags">
@@ -280,43 +298,25 @@
           <p>실제 강의에서도 퀄리티가 보장된 애니메이션이 가미된 슬라이드와 더불어 카메라를 통해 얼굴과 손가락과 팔동작을 실시간으로 움직이는 커스터마이징한 버튜버를 만들어서 강의하며 흥미를 일으킵니다.</p>
         </div>
         <figure class="case-agent-demo-shot">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            width="1280"
-            height="720"
-          >
-            <source src="video/vtuber-lecture-demo.mp4" type="video/mp4" />
-            브라우저가 영상을 재생할 수 없습니다.
-          </video>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/cases/motion/vtuber-poster.webp">
+            <img src="img/cases/motion/vtuber.gif" alt="실시간 표정과 손동작을 따라 움직이는 버튜버 강의 시연" width="800" height="472" loading="lazy" decoding="async">
+          </picture>
         </figure>
       </div>
 
       <div class="case-agent-demo" data-reveal="up" data-delay="55" style="margin-top:18px;">
         <div class="case-agent-demo-copy">
-          <div class="case-agent-demo-tags">
-            <span>가이드 · 함께 만들기</span>
-            <span>내부 툴 전환</span>
-            <span>영상형 카드뉴스</span>
-          </div>
-          <h3>영상형 카드뉴스 스튜디오 — 스스로 짜고, 내부 툴로 쓰기</h3>
-          <p>마케팅·교육용 <strong style="color:#fff;font-weight:600;">세로 영상 카드뉴스</strong>를 브라우저에서 편집·내보내기하는 스튜디오를, 처음부터 같이 설계·구현할 수 있도록 가이드합니다. “납품만 받고 끝”이 아니라, 팀 안에서도 이어서 고칠 수 있게 구조를 열어 둡니다.</p>
-          <p>가이드 이후에는 같은 프로그램을 <strong style="color:#fff;font-weight:600;">사내·팀 내부 툴</strong>로 바로 붙입니다. 사진·문구·강조 효과·등장 타이밍을 맞춘 뒤 MP4 등으로 받아, 카드뉴스 제작 루프를 외부 툴 의존 없이 돌릴 수 있습니다.</p>
-          <p class="case-agent-demo-note">우측은 실제 스튜디오 화면 기록입니다. 미리보기·효과 루프·파트별/전체 다운로드 흐름을 보여 줍니다.</p>
+          <div class="case-agent-demo-tags"><span>영상형 카드뉴스</span><span>브라우저 편집</span></div>
+          <h3>영상형 카드뉴스 스튜디오</h3>
+          <p>인트로부터 뉴스 카드, 아웃트로까지 타임라인에서 장면을 고르고 문구와 효과를 조정합니다. 화면은 최신 스튜디오의 기본 예시입니다.</p>
+          <a class="case-demo-link" href="https://cardnews-video-studio.vercel.app/" target="_blank" rel="noopener noreferrer">스튜디오 살펴보기 ↗</a>
         </div>
         <figure class="case-agent-demo-shot">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            poster="img/cases/cardnews-studio-poster-v2.jpg"
-            width="1280"
-            height="720"
-          >
-            <source src="video/cardnews-studio-demo.mp4" type="video/mp4" />
-            브라우저가 영상을 재생할 수 없습니다.
-          </video>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/cases/motion/cardnews-studio-poster.webp">
+            <img src="img/cases/motion/cardnews-studio.gif" alt="카드뉴스 스튜디오에서 장면을 선택하고 편집하는 화면" width="960" height="528" loading="lazy" decoding="async">
+          </picture>
         </figure>
       </div>
 
@@ -333,43 +333,26 @@
           <p class="case-agent-demo-note">우측은 실제 구축·시연 화면 기록입니다.</p>
         </div>
         <figure class="case-agent-demo-shot">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            poster="img/cases/housewife-hermes-poster.jpg"
-            width="1280"
-            height="720"
-          >
-            <source src="video/housewife-hermes-demo.mp4" type="video/mp4" />
-            브라우저가 영상을 재생할 수 없습니다.
-          </video>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/cases/motion/housewife-poster.webp">
+            <img src="img/cases/motion/housewife.gif" alt="생활 비서와 재료 및 요리 추천을 주고받는 시연" width="360" height="656" loading="lazy" decoding="async">
+          </picture>
         </figure>
       </div>
 
       <div class="case-agent-demo" data-reveal="up" data-delay="70" style="margin-top:18px;">
         <div class="case-agent-demo-copy">
-          <div class="case-agent-demo-tags">
-            <span>학생 · 바이브코딩</span>
-            <span>Agent</span>
-            <span>3D · 버튜버 · 게임</span>
-          </div>
-          <h3>학생 대상 — Agent로 바이브코딩 결과물 만들기</h3>
-          <p>학생들과 Agent를 활용한 <strong style="color:#fff;font-weight:600;">바이브코딩</strong>으로 결과물을 빠르게 올립니다.</p>
-          <ul style="margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.75;color:rgba(255,255,255,.68);word-break:keep-all;">
-            <li>3D 모델링으로 <strong style="color:#fff;font-weight:600;">버튜버</strong> 만들기</li>
-            <li>3D 멀티버스 · 웹 게임 만들기</li>
-            <li>어드민(백오피스) 화면 만들기</li>
-          </ul>
-          <p class="case-agent-demo-note">대표 플레이 가능 결과물 예: Flaming Chess (우측에서 바로 플레이)</p>
+          <div class="case-agent-demo-tags"><span>바이브코딩</span><span>스마트폰 컨트롤러</span><span>낚시 게임</span></div>
+          <h3>스마트폰을 컨트롤러로, 낚시 게임</h3>
+          <p>AI 에이전트와 함께 만든 폰 컨트롤러 게임입니다. 스마트폰으로 조작하고 큰 화면에서 낚시를 즐깁니다.</p>
+          <p class="case-agent-demo-note">실제 게임 화면을 봇으로 시연한 모습입니다.</p>
+          <a class="case-demo-link" href="https://phone-controller-games.onrender.com/fishing/" target="_blank" rel="noopener noreferrer">낚시 게임 살펴보기 ↗</a>
         </div>
-        <figure class="case-agent-demo-shot" style="padding:0;overflow:hidden;">
-          <img src="img/thumb-chess.png" alt="Flaming Chess" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;object-fit:cover;max-height:280px;">
-          <div style="padding:18px 20px 20px;">
-            <h4 style="margin:0 0 8px;font-size:16px;font-weight:700;color:#fff;">Flaming Chess</h4>
-            <p style="margin:0 0 14px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.62);word-break:keep-all;">3D 그래픽과 매칭 로직을 붙인 웹 멀티플레이 체스. Agent 바이브코딩으로 학생 프로젝트 형태로 확장 가능한 예시입니다.</p>
-            <a href="https://flam-ing.github.io/flaming-games/flamingo-chess/" target="_blank" rel="noopener" class="btn-gradient-hover" style="display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:4px;background:#e61862;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;">게임 플레이 →</a>
-          </div>
+        <figure class="case-agent-demo-shot">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/cases/motion/fishing-poster.webp">
+            <img src="img/cases/motion/fishing.gif" alt="스마트폰 컨트롤러 낚시 게임의 봇 시연 화면" width="640" height="360" loading="lazy" decoding="async">
+          </picture>
         </figure>
       </div>
 
