@@ -101,7 +101,10 @@
 }
 .overview-case figcaption {
   margin: 20px 0 0;
-  max-width: 48ch;
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
   font-size: clamp(1rem, 1.75vw, 1.25rem);
   font-weight: 300;
   line-height: 1.7;
