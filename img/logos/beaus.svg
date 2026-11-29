@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="뷰스컴퍼니 BEAU'S COMPANY">
+  <path d="M18 38L28 14L38 38M22 31h12" fill="none" stroke="#8c82ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="29" fill="#eef1f6" font-family="Pretendard, 'Noto Sans KR', system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="-0.02em">뷰스컴퍼니</text>
+  <text x="50" y="43" fill="#9aa3b2" font-family="Pretendard, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.12em">BEAU'S COMPANY</text>
+</svg>

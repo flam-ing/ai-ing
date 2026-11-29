@@ -144,6 +144,33 @@
   .case-block { margin-bottom: 34px; }
   .case-block-title { font-size: clamp(18px, 2.1vw, 22px); font-weight: 700; color: #fff; letter-spacing: -.02em; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.1); word-break: keep-all; }
   .case-stat span { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,.55); }
+  .case-logos { margin-bottom: clamp(44px, 5.5vw, 68px); }
+  .case-logos-head { margin-bottom: 18px; }
+  .case-logos-head h3 { font-size: clamp(18px, 2.1vw, 22px); font-weight: 700; color: #fff; letter-spacing: -.02em; margin: 0 0 6px; word-break: keep-all; }
+  .case-logos-head p { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.65; color: rgba(255,255,255,.58); word-break: keep-all; }
+  .case-logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .case-logo-card {
+    display: grid;
+    place-items: center;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #0d0f17;
+    border: 1px solid rgba(255,255,255,.09);
+    transition: border-color .25s, transform .25s, background-color .25s;
+  }
+  .case-logo-card:hover {
+    border-color: #8c82ff;
+    transform: translateY(-2px);
+    background: rgba(140,130,255,.06);
+  }
+  .case-logo-card img {
+    display: block;
+    width: 100%;
+    max-width: 188px;
+    height: auto;
+    aspect-ratio: 220 / 56;
+    object-fit: contain;
+  }
 
 </style>
 
@@ -202,6 +229,22 @@
             <b class="hs-num" data-count="2" data-suffix="달">2달</b>
             <span>평균 작업 기간<br><small style="font-size:11px;font-weight:300;opacity:.75;letter-spacing:0;">(주 1회 2시간 기준)</small></span>
           </div>
+        </div>
+      </div>
+
+      <div class="case-logos" data-reveal="up" data-delay="50">
+        <div class="case-logos-head">
+          <h3>함께한 기업·기관</h3>
+          <p>사내 AX 컨설팅, 워크스페이스 구축, 임직원 교육을 함께한 주요 파트너입니다.</p>
+        </div>
+        <div class="case-logo-grid">
+          <div class="case-logo-card"><img src="img/logos/kyobo.svg" alt="교보문고" width="220" height="56" loading="lazy" decoding="async"></div>
+          <div class="case-logo-card"><img src="img/logos/dbinc.svg" alt="DB Inc." width="220" height="56" loading="lazy" decoding="async"></div>
+          <div class="case-logo-card"><img src="img/logos/koreanre.svg" alt="코리안리재보험" width="220" height="56" loading="lazy" decoding="async"></div>
+          <div class="case-logo-card"><img src="img/logos/hansemk.svg" alt="한세MK" width="220" height="56" loading="lazy" decoding="async"></div>
+          <div class="case-logo-card"><img src="img/logos/beaus.svg" alt="뷰스컴퍼니" width="220" height="56" loading="lazy" decoding="async"></div>
+          <div class="case-logo-card"><img src="img/logos/thelive.svg" alt="더리브" width="220" height="56" loading="lazy" decoding="async"></div>
+          <div class="case-logo-card"><img src="img/logos/dailyfashionnews.svg" alt="DailyFashionNews" width="220" height="56" loading="lazy" decoding="async"></div>
         </div>
       </div>
 

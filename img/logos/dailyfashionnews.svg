@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="DailyFashionNews">
+  <rect x="12" y="16" width="24" height="24" rx="5" fill="none" stroke="#8c82ff" stroke-width="2"/>
+  <text x="24" y="33" text-anchor="middle" fill="#eef1f6" font-family="Pretendard, system-ui, sans-serif" font-size="12" font-weight="800">DFN</text>
+  <text x="46" y="29" fill="#eef1f6" font-family="Pretendard, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.01em">DailyFashionNews</text>
+  <text x="46" y="42" fill="#9aa3b2" font-family="Pretendard, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.1em">FASHION NEW MEDIA</text>
+</svg>

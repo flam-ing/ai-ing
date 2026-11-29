@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="DB Inc.">
+  <rect x="24" y="13" width="32" height="30" rx="6" fill="rgba(140,130,255,0.14)" stroke="#8c82ff" stroke-width="2"/>
+  <text x="40" y="33" text-anchor="middle" fill="#eef1f6" font-family="Pretendard, system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="0.02em">DB</text>
+  <text x="68" y="34" fill="#eef1f6" font-family="Pretendard, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.02em">DB Inc.</text>
+</svg>

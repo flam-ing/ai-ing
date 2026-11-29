@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="교보문고 KYOBO">
+  <rect x="14" y="13" width="28" height="30" rx="4" fill="none" stroke="#8c82ff" stroke-width="2"/>
+  <path d="M22 20v16M32 20l-7 8 7 8" fill="none" stroke="#eef1f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="29" fill="#eef1f6" font-family="Pretendard, 'Noto Sans KR', system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em">교보문고</text>
+  <text x="54" y="43" fill="#9aa3b2" font-family="Pretendard, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.16em">KYOBO</text>
+</svg>

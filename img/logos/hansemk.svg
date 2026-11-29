@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="한세MK HANSAE MK">
+  <polygon points="28,12 42,28 28,44 14,28" fill="none" stroke="#8c82ff" stroke-width="2"/>
+  <circle cx="28" cy="28" r="3.5" fill="#eef1f6"/>
+  <text x="54" y="29" fill="#eef1f6" font-family="Pretendard, 'Noto Sans KR', system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.01em">한세MK</text>
+  <text x="54" y="43" fill="#9aa3b2" font-family="Pretendard, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="0.14em">HANSAE MK</text>
+</svg>
