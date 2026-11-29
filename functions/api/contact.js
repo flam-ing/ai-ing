@@ -101,22 +101,45 @@ async function verifyTurnstile(env, request, token) {
 const DEFAULT_FROM = 'AI-ing Contact <contact@ai-ing.org>';
 const FALLBACK_FROM = 'AI-ing Contact <onboarding@resend.dev>';
 
-/** 기본 키와 예비 키 목록(쉼표/공백 구분)을 중복 없이 순서대로 합친다. */
-function resolveResendKeys(env) {
-  const candidates = [
-    env.RESEND_API_KEY,
-    ...(typeof env.RESEND_API_KEYS === 'string' ? env.RESEND_API_KEYS.split(/[\s,]+/) : []),
-  ];
-  const seen = new Set();
-  const keys = [];
-  for (const item of candidates) {
-    const key = typeof item === 'string' ? item.trim() : '';
-    if (key && !seen.has(key)) {
-      seen.add(key);
-      keys.push(key);
+/** 기본 키와 예비 키 목록(JSON 배열 [{key,from}] 또는 쉼표/공백 구분)을 중복 없이 순서대로 합친다. */
+function resolveResendSenders(env, defaultFrom) {
+  const raw = [];
+  if (typeof env.RESEND_API_KEY === 'string' && env.RESEND_API_KEY.trim()) {
+    raw.push({ key: env.RESEND_API_KEY.trim(), from: defaultFrom });
+  }
+  const extra = typeof env.RESEND_API_KEYS === 'string' ? env.RESEND_API_KEYS.trim() : '';
+  if (extra) {
+    if (extra.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(extra);
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) {
+            if (typeof item === 'string') {
+              raw.push({ key: item.trim(), from: defaultFrom });
+            } else if (item && typeof item.key === 'string') {
+              raw.push({ key: item.key.trim(), from: (item.from || defaultFrom).trim() });
+            }
+          }
+        }
+      } catch {
+        // JSON 파싱 실패 시 아래 구분자 파싱으로 폴백하지 않고 무시
+      }
+    } else {
+      for (const item of extra.split(/[\s,]+/)) {
+        if (item.trim()) raw.push({ key: item.trim(), from: defaultFrom });
+      }
     }
   }
-  return keys;
+
+  const seen = new Set();
+  const senders = [];
+  for (const entry of raw) {
+    if (entry.key && !seen.has(entry.key)) {
+      seen.add(entry.key);
+      senders.push(entry);
+    }
+  }
+  return senders;
 }
 
 async function postResendEmail(apiKey, payload) {
@@ -144,8 +167,9 @@ export async function onRequestPost(context) {
     return json(request, { error: 'Content-Type은 application/json이어야 합니다.' }, 415);
   }
 
-  const resendKeys = resolveResendKeys(env);
-  if (resendKeys.length === 0) {
+  const primaryFrom = env.RESEND_FROM || DEFAULT_FROM;
+  const resendSenders = resolveResendSenders(env, primaryFrom);
+  if (resendSenders.length === 0) {
     // 키가 없으면 조용히 성공시키지 않고 명확히 실패시킨다.
     return json(
       request,
@@ -198,7 +222,6 @@ export async function onRequestPost(context) {
   const safeContent = escapeHtml(content);
   const receivedAt = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
 
-  const primaryFrom = env.RESEND_FROM || DEFAULT_FROM;
   const basePayload = {
     to: env.CONTACT_TO || 'contact@ai-ing.org',
     ...(isEmail ? { reply_to: contact } : {}),
@@ -225,14 +248,14 @@ export async function onRequestPost(context) {
   };
 
   try {
-    for (let i = 0; i < resendKeys.length; i++) {
-      const apiKey = resendKeys[i];
-      let result = await postResendEmail(apiKey, { ...basePayload, from: primaryFrom });
+    for (let i = 0; i < resendSenders.length; i++) {
+      const { key: apiKey, from } = resendSenders[i];
+      let result = await postResendEmail(apiKey, { ...basePayload, from });
 
       if (
         !result.ok &&
         (result.status === 403 || result.status === 422) &&
-        !primaryFrom.toLowerCase().includes('onboarding@resend.dev') &&
+        !from.toLowerCase().includes('onboarding@resend.dev') &&
         /domain|verif/i.test(result.text)
       ) {
         result = await postResendEmail(apiKey, { ...basePayload, from: FALLBACK_FROM });
