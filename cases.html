@@ -184,36 +184,95 @@
         </p>
       </div>
 
-      <!-- 함께한 기업·기관 실제 공식 로고 배너 -->
-      <div class="partner-logos-section" data-reveal="up" data-delay="40" style="margin-bottom:clamp(36px,5vw,52px);">
+      <!-- 함께한 기업·기관 다크 반투명 무한 마퀴 -->
+      <style>
+        .partner-marquee-wrap {
+          position: relative;
+          overflow: hidden;
+          margin-bottom: clamp(36px, 5vw, 54px);
+          -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+        }
+        .partner-marquee-track {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          width: max-content;
+          animation: partner-marquee 28s linear infinite;
+        }
+        .partner-marquee-wrap:hover .partner-marquee-track {
+          animation-play-state: paused;
+        }
+        @keyframes partner-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .partner-pill {
+          flex: 0 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 62px;
+          min-width: 164px;
+          padding: 12px 24px;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, .035);
+          border: 1px solid rgba(255, 255, 255, .08);
+          transition: background .2s ease, border-color .2s ease;
+        }
+        .partner-pill:hover {
+          background: rgba(255, 255, 255, .07);
+          border-color: rgba(140, 130, 255, .32);
+        }
+        .partner-pill img {
+          max-height: 28px;
+          max-width: 128px;
+          object-fit: contain;
+          display: block;
+          filter: brightness(0) invert(1);
+          opacity: .68;
+          transition: opacity .2s ease;
+        }
+        .partner-pill:hover img {
+          opacity: 1;
+        }
+        .partner-pill .partner-wordmark {
+          font-family: 'Pretendard', sans-serif;
+          font-weight: 800;
+          font-size: 15px;
+          letter-spacing: .08em;
+          color: rgba(255, 255, 255, .68);
+          transition: color .2s ease;
+          white-space: nowrap;
+        }
+        .partner-pill:hover .partner-wordmark {
+          color: #fff;
+        }
+      </style>
+      <div class="partner-logos-section" data-reveal="up" data-delay="40">
         <div style="margin-bottom:16px;">
           <h3 style="margin:0 0 6px;font-size:clamp(18px,2vw,22px);font-weight:700;color:#fff;letter-spacing:-.02em;">함께한 기업·기관</h3>
           <p style="margin:0;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.58);">사내 AX 컨설팅, 워크스페이스 구축, 임직원 교육을 함께한 주요 파트너입니다.</p>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.14);">
-            <img src="assets/logos/hyundai.svg" alt="현대자동차" style="max-height:28px;max-width:132px;object-fit:contain;display:block;">
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.14);">
-            <img src="assets/logos/kyobo.png" alt="교보문고" style="max-height:30px;max-width:128px;object-fit:contain;display:block;">
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.14);">
-            <img src="assets/logos/db-inc.svg" alt="DB Inc." style="max-height:30px;max-width:128px;object-fit:contain;display:block;">
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.14);">
-            <img src="assets/logos/koreanre.png" alt="코리안리재보험" style="max-height:30px;max-width:128px;object-fit:contain;display:block;">
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(16,18,28,.9);border:1px solid rgba(255,255,255,.12);">
-            <img src="assets/logos/hansaemk.png" alt="한세MK" style="max-height:28px;max-width:128px;object-fit:contain;display:block;">
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(16,18,28,.9);border:1px solid rgba(255,255,255,.12);text-align:center;">
-            <span style="font-family:'Pretendard',sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em;color:#f8fafc;">BEAU'S<span style="display:block;font-size:10px;font-weight:500;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-top:2px;">뷰스컴퍼니</span></span>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(16,18,28,.9);border:1px solid rgba(255,255,255,.12);text-align:center;">
-            <span style="font-family:'Pretendard',sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:#f8fafc;">THE LIVE<span style="display:block;font-size:10px;font-weight:500;letter-spacing:.1em;color:rgba(255,255,255,.55);margin-top:2px;">더리브</span></span>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;height:68px;padding:14px 18px;border-radius:12px;background:rgba(16,18,28,.9);border:1px solid rgba(255,255,255,.12);text-align:center;">
-            <span style="font-family:'Pretendard',sans-serif;font-weight:900;font-size:14px;letter-spacing:-.01em;color:#f8fafc;">DailyFashionNews<span style="display:block;font-size:9.5px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.55);margin-top:2px;">DFN</span></span>
+        <div class="partner-marquee-wrap" aria-label="함께한 기업·기관 로고">
+          <div class="partner-marquee-track">
+            <div class="partner-pill"><img src="assets/logos/hyundai.svg" alt="현대자동차"></div>
+            <div class="partner-pill"><img src="assets/logos/kyobo.png" alt="교보문고"></div>
+            <div class="partner-pill"><img src="assets/logos/db-inc.svg" alt="DB Inc."></div>
+            <div class="partner-pill"><img src="assets/logos/koreanre.png" alt="코리안리재보험"></div>
+            <div class="partner-pill"><img src="assets/logos/hansaemk.png" alt="한세MK"></div>
+            <div class="partner-pill"><img src="assets/logos/beaus.png" alt="뷰스컴퍼니"></div>
+            <div class="partner-pill"><img src="assets/logos/dfn.png" alt="DailyFashionNews"></div>
+            <div class="partner-pill"><span class="partner-wordmark">THE LIVE</span></div>
+            <!-- Seamless loop duplicate -->
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/hyundai.svg" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/kyobo.png" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/db-inc.svg" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/koreanre.png" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/hansaemk.png" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/beaus.png" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><img src="assets/logos/dfn.png" alt=""></div>
+            <div class="partner-pill" aria-hidden="true"><span class="partner-wordmark">THE LIVE</span></div>
           </div>
         </div>
       </div>
